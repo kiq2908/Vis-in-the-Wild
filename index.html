@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CoverageMap.com - Vis in the Wild</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;1,14..32,400&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ── Hero ──────────────────────────────────────────────── -->
+  <div class="hero container">
+    <div class="label-chip">Vis in the Wild &nbsp;·&nbsp; Data Visualization Critique</div>
+    <h1>Which carrier wins<br>the <em>speed race</em> in your city?</h1>
+    <p class="subtitle">
+      A critique of <strong>CoverageMap.com</strong> - an interactive map built on
+      crowdsourced speed-test data that visualizes real-world wireless performance
+      across variety of countries.
+    </p>
+    <a class="site-link" href="https://map.coveragemap.com" target="_blank" rel="noopener">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      map.coveragemap.com
+    </a>
+    <a class="site-link" href="https://apps.apple.com/us/app/coverage-map/id6447767167" target="_blank" rel="noopener">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      Download on the App Store
+    </a>
+    <div class="map-embed">
+      <iframe
+        src="https://map.coveragemap.com/"
+        title="CoverageMap interactive map"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+  </div>
+
+  <div class="container">
+
+    <!-- ── 01 Purpose ─────────────────────────────────────── -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-num">01</span>
+        <h2>Purpose</h2>
+      </div>
+      <p>
+        CoverageMap.com is a web-based interactive visualization that answers one
+        practical question: <strong>which wireless carrier actually performs best at any
+        given location?</strong> This help the consumer to make informed decision to select their next network carrier. 
+      </p>
+      <p>  
+        Unlike official coverage maps published by carriers
+        themselves, which show theoretical signal reach, and serve more as a in-house marketing tool, this tool plots
+        <em>measured</em> speed-test results submitted by real users in the field and help consumer compare performance across carriers.
+      </p>
+      <p>
+        The site offers <strong>3</strong> map types. The two free ones are the
+        <strong>Speed Test Map</strong> (the focus of this critique) and the
+        <strong>Signal Strength Map</strong>. A third, the <strong>Coverage Report Map</strong>, is
+        locked behind a paid subscription.
+      </p>
+      <div class="screenshot-block" style="margin: 28px 0;">
+        <img src="type-of-map.png" alt="CoverageMap.com speed test map centered on Cincinnati, Ohio, showing carrier performance by color-coded grid cells." />
+        <p class="screenshot-caption">
+          The three map types offered by CoverageMap.com. The Speed Test Map and Signal Strength Map are free, while the Coverage Report Map (which would show actual network reach rather than crowdsourced measurements) requires a paid subscription.
+        </p>
+      </div>
+    </section>
+
+    <!-- ── 02 The Data ────────────────────────────────────── -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-num">02</span>
+        <h2>The Data</h2>
+      </div>
+      <p>
+        The underlying dataset is <strong>crowdsourced speed test results</strong>.
+        Users run download/upload tests from their mobile devices - either through the
+        CoverageMap app or partner integrations (Speedtest by Orca) - and each result is tagged with:
+      <ul style="margin-left: 40px;">  
+        <li>Device's approximate GPS coordinates</li>
+        <li>Date captured</li>
+        <li>Connected carrier</li>
+        <li>Network technology in use (LTE, 5G, etc.)</li>
+      </ul>
+      </p>
+      <p>
+        These readings are then aggregated into a <strong>geographic grid</strong>: each
+        cell on the map represents a small spatial area, and the visualization highlights
+        whichever carrier recorded the highest median download speed within that cell.
+        Data is continuously updated as new tests are submitted.
+      </p>
+      <p>
+        Because the data comes from real devices on real networks under real conditions, it
+        captures factors that theoretical coverage maps miss: network congestion, building
+        penetration loss, and actual 5G vs. LTE fallback behavior.
+      </p>
+    </section>
+
+    <!-- ── 03 Intended Users ──────────────────────────────── -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-num">03</span>
+        <h2>Intended Users</h2>
+      </div>
+      <p>
+        The primary audience is <strong>cost-conscious consumers</strong> who have strict budget and want to
+        make informed decisions about their wireless plan without relying on carrier
+        marketing or needing all the bell and whistles that come with plans (new phone every 2/3 years, Entertainment Subscription, etc.).
+        This includes travelers scouting road-trip coverage, remote workers
+        evaluating connectivity at a new address, and - most relevantly to me -
+        <strong>MVNO hoppers</strong>.
+      </p>
+
+      <div class="callout">
+        <div class="callout-title">What is an MVNO?</div>
+        An <strong>MVNO (Mobile Virtual Network Operator)</strong> is a wireless carrier
+        that doesn't own its own cell towers. Instead, it leases capacity from one of the
+        <strong>Big 3</strong> host networks - <span class="carrier-chip chip-tmobile">T-Mobile</span>,
+        <span class="carrier-chip chip-verizon">Verizon</span>, or <span class="carrier-chip chip-att">AT&amp;T</span> - and resells
+        service under its own brand. Popular MVNOs include US Mobile, Mint Mobile (both of which I vouch for), Visible, Metro PCS, Boost Mobile, etc.
+        The catch: an MVNO's coverage is only as good as its host network in your area.
+      </div>
+
+      <p>
+        Personally, I switch carriers every time an MVNO offers a compelling deal -
+        bundled phones, deep annual-plan discounts, or family lines. Before committing,
+        I want to know: <strong>how good does MVNO base on the Big 3 perform where I actually
+        live and commute?</strong> CoverageMap answers exactly that.
+      </p>
+    </section>
+
+    <!-- ── 04 The Visualization ───────────────────────────── -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-num">04</span>
+        <h2>The Visualization</h2>
+      </div>
+      <p>
+        The <strong>Speed Test Map</strong> displays Cincinnati and surrounding areas as a grid of
+        colored squares. Each square represents the carrier with the
+        <strong>best measured download speed</strong> in that geographic cell, a
+        "winner-takes-cell" encoding. 
+      </p>
+      <p> 
+        Here are some screenshots of the map centered on Langsam Library at University of Cincinnati 
+        and surrounding areas, with the "Best Download" filter applied to show the winning carrier in each cell.
+      </p>
+
+      <div class="screenshot-block" style="margin: 28px 0;">
+        <img src="speed-map-cincinnati-2d.png" alt="CoverageMap.com 2d speed test map centered on Cincinnati, Ohio, showing carrier performance by color-coded grid cells." />
+        <p class="screenshot-caption">
+          2D Speed Test Map - Cincinnati, OH metropolitan area. Filtered to "Best Download," all carriers, LTE/5G+.
+        </p>
+      </div>
+
+      <div class="screenshot-block" style="margin: 28px 0;">
+        <img src="speed-map-cincinnati-3d.png" alt="CoverageMap.com 3d speed test map centered on Cincinnati, Ohio, showing carrier performance by color-coded grid cells." />
+        <p class="screenshot-caption">
+          3D Speed Test Map - Cincinnati, OH metropolitan area. Filtered to "Best Download," all carriers, LTE/5G+.
+        </p>
+      </div>
+
+      <p>The key visual encodings at work:</p>
+
+      <div class="encoding-grid">
+        <div class="encoding-item">
+          <div class="enc-label">Color (Hue)</div>
+          <div class="enc-value">Carrier identity - each carrier gets a unique color</div>
+        </div>
+        <div class="encoding-item">
+          <div class="enc-label">Spatial Position</div>
+          <div class="enc-value">Geographic location of the speed test</div>
+        </div>
+        <div class="encoding-item">
+          <div class="enc-label">Grid Cell</div>
+          <div class="enc-value">Aggregation unit - one color = winning carrier in that area</div>
+        </div>
+        <div class="encoding-item">
+          <div class="enc-label">Absence of Color</div>
+          <div class="enc-value">No data - sparse testing in that cell</div>
+        </div>
+      </div>
+
+      <p style="margin-top: 24px;">
+        A toolbar across the top provides interactive filters:
+        <strong>carrier selection</strong> (all or a single carrier),
+        <strong>network technology</strong> (LTE, 5G, etc.),
+        <strong>metric type</strong> (best download, upload, or latency), and
+        a <strong>speed threshold</strong> filter. A <strong>3D mode</strong> is also
+        available, though its utility on a flat performance map is limited.
+      </p>
+
+      <div class="screenshot-block" style="margin: 28px 0;">
+        <img src="geographic-grid.png" alt="CoverageMap.com speed test map centered on Cincinnati, Ohio, showing carrier performance by color-coded grid cells." />
+        <p class="screenshot-caption">
+          Geographic Grid - displaying speed test results, carrier comparison and suggestions (promoted plan included). Show up when clicking on a cell, reveals the underlying test points that contributed to that cell's result.
+        </p>
+      </div>
+
+      
+    </section>
+
+    <!-- ── 05 Questions & Insights ────────────────────────── -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-num">05</span>
+        <h2>Questions &amp; Insights</h2>
+      </div>
+      <p style="margin-bottom: 20px;">
+        Here are four questions a user can ask - and what the map reveals for
+        the Cincinnati area:
+      </p>
+
+      <div class="insight-list">
+
+        <div class="insight-card">
+          <div class="insight-q">Which carrier dominates downtown Cincinnati?</div>
+          <div class="insight-a">
+            <span class="carrier-chip chip-tmobile">T-Mobile</span> (pink/magenta)
+            and <span class="carrier-chip chip-verizon">Verizon</span> (red) both have a fair share in coverage over 
+            the urban core, Over-the-Rhine, Downtown, Clifton,
+            and inner East Side neighborhoods are nearly solid pink. This directly
+            means <strong>T-Mobile and Verizon MVNOs like Mint Mobile, Metro, or Visible give you city-center
+            performance at a fraction of the cost.</strong>
+          </div>
+        </div>
+
+        <div class="insight-card">
+          <div class="insight-q">Is there anywhere in the metro where Verizon outperforms T-Mobile?</div>
+          <div class="insight-a">
+            Yes, scattered <span class="carrier-chip chip-verizon">Verizon</span> (red)
+            cells appear toward uptown (UC area), outer suburban corridors and across the river in Northern
+            Kentucky. The pattern suggests Verizon remains competitive in lower-density
+            areas where T-Mobile's 5G densification hasn't fully rolled out yet.
+            <strong>For someone commuting out of the city, Verizon coverage might matter
+            more than the downtown result suggests.</strong> However it's also note that
+            some of Verizon cells could be skewed due to having no test data from T-Mobile in those areas, and vice-versa for T-Mobile,
+             so tread carefully interpreting suburban results.
+          </div>
+        </div>
+
+        <div class="insight-card">
+          <div class="insight-q">How does coverage density change from urban to suburban?</div>
+          <div class="insight-a">
+            Moving outward from Cincinnati's core, the colored cells become
+            <strong>more fragmented and patchy</strong>, a clear visual signal of
+            sparser testing data. This is a property of the dataset, not necessarily
+            the network: fewer people run speed tests in low-density suburbs, so fewer
+            cells are filled in.
+          </div>
+        </div>
+
+        <div class="insight-card">
+          <div class="insight-q">Can I identify dead zones near me?</div>
+          <div class="insight-a">
+            Dark/empty cells in the grid indicate areas with <strong>no submitted
+            tests</strong>, not necessarily no coverage. The Ohio River corridor shows
+            up dark (expected, no one is testing from the river), but empty cells in
+            residential zones should be interpreted cautiously.
+            <strong>Absence of data ≠ absence of coverage.</strong>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ── 06 Design Critique ─────────────────────────────── -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-num">06</span>
+        <h2>Design Critique</h2>
+      </div>
+      <p style="margin-bottom: 20px;">
+        Overall, the visualization does a good job communicating a complex multi-carrier
+        dataset at a glance. But a few design decisions limit its depth.
+      </p>
+
+      <div class="critique-grid">
+        <div class="critique-col good">
+          <h3>What Works</h3>
+          <ul>
+            <li>Color-per-carrier is immediately legible - at a glance you know who "wins" an area</li>
+            <li>Progressive filters let users narrow from overview to a single carrier or technology</li>
+            <li>Crowdsourced data reflects real-world conditions, not theoretical coverage</li>
+            <li>Dark mode / light mode toggle is a thoughtful accessibility touch</li>
+            <li>The grid cell abstraction prevents over-precise false confidence from individual test points</li>
+          </ul>
+        </div>
+        <div class="critique-col bad">
+          <h3>What Doesn't</h3>
+          <ul>
+            <li>"Best Download" shows the <em>winner</em>, not the <em>margin</em> - a 1 Mbps win looks the same as a 200 Mbps win</li>
+            <li>Filter labels ("Best Carrier," "All Speeds") are not intuitive for first-time users - no onboarding or tooltips</li>
+            <li>No click-on-cell detail panel to see actual sample count for that cell, only showing the average speeds</li>
+            <li>The 3D mode offers no additional data - purely cosmetic, distracting from analysis, and really tedious to navigate/rotate</li>
+            <li>Sparse suburban cells are visually indistinguishable from areas where a carrier genuinely has no coverage</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 07 Limitations ─────────────────────────────────── -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-num">07</span>
+        <h2>Limitations</h2>
+      </div>
+
+      <div class="limit-list">
+
+        <div class="limit-item">
+          <div class="limit-icon">⚖</div>
+          <div class="limit-text">
+            <strong>Selection bias in testing.</strong> Users who bother running a speed
+            test are often doing so because something feels slow, or because they're
+            enthusiasts benchmarking their plan. This skews the dataset away from
+            typical passive usage.
+          </div>
+        </div>
+
+        <div class="limit-item">
+          <div class="limit-icon">🏙</div>
+          <div class="limit-text">
+            <strong>Urban over-representation.</strong> Dense urban areas have far more
+            data points than rural or suburban zones, making urban results more reliable
+            but rural comparisons less trustworthy.
+          </div>
+        </div>
+
+        <div class="limit-item">
+          <div class="limit-icon">🔒</div>
+          <div class="limit-text">
+            <strong>No MVNO-level granularity.</strong> The map only distinguishes host
+            networks (T-Mobile, Verizon, AT&amp;T), not individual MVNOs. In practice,
+            MVNOs are sometimes deprioritized during congestion, a nuance this tool
+            cannot capture.
+          </div>
+        </div>
+
+        <div class="limit-item">
+          <div class="limit-icon">📅</div>
+          <div class="limit-text">
+            <strong>No historical view.</strong> You cannot compare carrier performance
+            over time or see whether a carrier improved or degraded in your area after a
+            network upgrade. It's always a snapshot of the current aggregate.
+          </div>
+        </div>
+
+        <div class="limit-item">
+          <div class="limit-icon">💳</div>
+          <div class="limit-text">
+            <strong>Full coverage analysis is paywalled.</strong> The Coverage Report Map,
+             which would show actual network reach rather than crowdsourced
+            measurements, requires a paid subscription, limiting how deeply a free user
+            can research an area.
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </div><!-- /container -->
+
+  <footer>
+    <p>Vis in the Wild &nbsp;·&nbsp; Data Visualization Critique &nbsp;·&nbsp;
+      <a href="https://map.coveragemap.com" target="_blank" rel="noopener">map.coveragemap.com</a>
+    </p>
+  </footer>
+
+</body>
+</html>
